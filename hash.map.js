@@ -115,6 +115,21 @@ class HashMap {
 
     return false;
   }
+
+  length() {
+    let count = 0;
+
+    for (let i = 0; i < this.buckets.length; i++) {
+      let current = this.buckets[i];
+
+      while (current) {
+        count++;
+        current = current.next;
+      }
+    }
+
+    return count;
+  }
 }
 
 export { HashMap };

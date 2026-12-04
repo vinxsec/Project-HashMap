@@ -2,12 +2,13 @@ import { HashMap } from "./hash.map.js";
 
 const map = new HashMap();
 
-map.set("apple", "green");
+console.log("Empty length (0):", map.length());
+
+map.set("apple", "red");
+map.set("apple", "green"); // overwrite—should stay 1
 map.set("dog", "bark");
 map.set("god", "reverse");
+console.log("After sets & overwrite (3):", map.length());
 
-console.log("Remove 'dog' (true):", map.remove("dog"));
-console.log("Has 'dog' after remove (false):", map.has("dog"));
-console.log("Get 'dog' after remove (undefined):", map.get("dog"));
-console.log("Collided key 'god' still there ('reverse'):", map.get("god"));
-console.log("Remove missing key 'banana' (false):", map.remove("banana"));
+map.remove("dog");
+console.log("After removing 'dog' (2):", map.length());
