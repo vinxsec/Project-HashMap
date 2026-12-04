@@ -134,6 +134,21 @@ class HashMap {
   clear() {
     this.buckets = new Array(this.capacity).fill(null);
   }
+
+  keys() {
+    const keyList = [];
+
+    for (let i = 0; i < this.buckets.length; i++) {
+      let current = this.buckets[i];
+
+      while (current) {
+        keyList.push(current.key);
+        current = current.next;
+      }
+    }
+
+    return keyList;
+  }
 }
 
 export { HashMap };
