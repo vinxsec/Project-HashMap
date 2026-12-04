@@ -130,6 +130,10 @@ class HashMap {
 
     return count;
   }
+
+  clear() {
+    this.buckets = new Array(this.capacity).fill(null);
+  }
 }
 
 export { HashMap };
