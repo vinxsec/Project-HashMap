@@ -5,10 +5,9 @@ const map = new HashMap();
 map.set("apple", "green");
 map.set("dog", "bark");
 map.set("god", "reverse");
-map.set("empty", "");
 
-console.log("Has 'apple' (true):", map.has("apple"));
-console.log("Has 'dog' (true):", map.has("dog"));
-console.log("Has 'god' (true):", map.has("god"));
-console.log("Has 'empty' with falsy value (true):", map.has("empty"));
-console.log("Has 'banana' (false):", map.has("banana"));
+console.log("Remove 'dog' (true):", map.remove("dog"));
+console.log("Has 'dog' after remove (false):", map.has("dog"));
+console.log("Get 'dog' after remove (undefined):", map.get("dog"));
+console.log("Collided key 'god' still there ('reverse'):", map.get("god"));
+console.log("Remove missing key 'banana' (false):", map.remove("banana"));

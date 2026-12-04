@@ -89,6 +89,32 @@ class HashMap {
 
     return false;
   }
+
+  remove(key) {
+    const index = this.hash(key);
+
+    if (index < 0 || index >= this.buckets.length) {
+      throw new Error("Trying to access index out of bounds");
+    }
+
+    let current = this.buckets[index];
+    let previous = null;
+
+    while (current) {
+      if (current.key === key) {
+        if (previous === null) {
+          this.buckets[index] = current.next;
+        } else {
+          previous.next = current.next;
+        }
+        return true;
+      }
+      previous = current;
+      current = current.next;
+    }
+
+    return false;
+  }
 }
 
 export { HashMap };
