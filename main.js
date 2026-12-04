@@ -2,12 +2,13 @@ import { HashMap } from "./hash.map.js";
 
 const map = new HashMap();
 
-map.set("apple", "red");
 map.set("apple", "green");
 map.set("dog", "bark");
 map.set("god", "reverse");
+map.set("empty", "");
 
-console.log("Existing key ('apple'):", map.get("apple")); // 'green'
-console.log("Collision key 1 ('dog'):", map.get("dog")); // 'bark'
-console.log("Collision key 2 ('god'):", map.get("god")); // 'reverse'
-console.log("Missing key ('banana'):", map.get("banana")); // undefined
+console.log("Has 'apple' (true):", map.has("apple"));
+console.log("Has 'dog' (true):", map.has("dog"));
+console.log("Has 'god' (true):", map.has("god"));
+console.log("Has 'empty' with falsy value (true):", map.has("empty"));
+console.log("Has 'banana' (false):", map.has("banana"));
