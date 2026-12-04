@@ -149,21 +149,6 @@ class HashMap {
 
     return keyList;
   }
-
-  values() {
-    const valueList = [];
-
-    for (let i = 0; i < this.buckets.length; i++) {
-      let current = this.buckets[i];
-
-      while (current) {
-        valueList.push(current.value);
-        current = current.next;
-      }
-    }
-
-    return valueList;
-  }
 }
 
 export { HashMap };
