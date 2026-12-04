@@ -164,6 +164,21 @@ class HashMap {
 
     return valueList;
   }
+
+  entries() {
+    const entryList = [];
+
+    for (let i = 0; i < this.buckets.length; i++) {
+      let current = this.buckets[i];
+
+      while (current) {
+        entryList.push([current.key, current.value]);
+        current = current.next;
+      }
+    }
+
+    return entryList;
+  }
 }
 
 export { HashMap };
