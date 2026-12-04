@@ -24,17 +24,17 @@ class HashMap {
     return hashCode;
   }
 
-  set(key, value) {
+  #insertIntoBuckets(buckets, key, value) {
     const index = this.hash(key);
 
-    if (index < 0 || index >= this.buckets.length) {
+    if (index < 0 || index >= buckets.length) {
       throw new Error("Trying to access index out of bounds");
     }
 
-    let current = this.buckets[index];
+    let current = buckets[index];
 
     if (!current) {
-      this.buckets[index] = new Node(key, value);
+      buckets[index] = new Node(key, value);
       return;
     }
 
@@ -50,6 +50,39 @@ class HashMap {
     }
 
     current.next = new Node(key, value);
+  }
+
+  #resize() {
+    const existingEntries = this.entries();
+    this.capacity *= 2;
+    this.buckets = new Array(this.capacity).fill(null);
+
+    for (const [key, value] of existingEntries) {
+      this.#insertIntoBuckets(this.buckets, key, value);
+    }
+  }
+
+  set(key, value) {
+    const index = this.hash(key);
+
+    if (index < 0 || index >= this.buckets.length) {
+      throw new Error("Trying to access index out of bounds");
+    }
+
+    let current = this.buckets[index];
+    while (current) {
+      if (current.key === key) {
+        current.value = value;
+        return;
+      }
+      current = current.next;
+    }
+
+    if (this.length() + 1 > this.capacity * this.loadFactor) {
+      this.#resize();
+    }
+
+    this.#insertIntoBuckets(this.buckets, key, value);
   }
 
   get(key) {
