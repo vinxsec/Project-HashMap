@@ -1,3 +1,11 @@
+class Node {
+  constructor(key, value, next = null) {
+    this.key = key;
+    this.value = value;
+    this.next = next;
+  }
+}
+
 class HashMap {
   constructor(loadFactor = 0.75, capacity = 16) {
     this.loadFactor = loadFactor;
@@ -14,6 +22,34 @@ class HashMap {
     }
 
     return hashCode;
+  }
+
+  set(key, value) {
+    const index = this.hash(key);
+
+    if (index < 0 || index >= this.buckets.length) {
+      throw new Error("Trying to access index out of bounds");
+    }
+
+    let current = this.buckets[index];
+
+    if (!current) {
+      this.buckets[index] = new Node(key, value);
+      return;
+    }
+
+    while (current) {
+      if (current.key === key) {
+        current.value = value;
+        return;
+      }
+      if (!current.next) {
+        break;
+      }
+      current = current.next;
+    }
+
+    current.next = new Node(key, value);
   }
 }
 
